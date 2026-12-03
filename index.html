@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight study task dashboard">
+  <title>StudyBoard | Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+ <div class="shell">
+   <header class="topbar"><a class="brand" href="#main">▦ <span>StudyBoard</span></a><span class="subtitle">A simple student study planner</span></header>
+   <main id="main">
+     <section class="intro" aria-labelledby="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="welcome">Stay on top of your studies.</h1><p class="muted">Keep deadlines organized, one task at a time.</p></div><div class="date" id="today" aria-label="Today's date"></div></section>
+     <section class="stats" aria-label="Task statistics">
+       <article><p>Total tasks</p><strong id="total">0</strong></article>
+       <article><p>To do</p><strong id="pending">0</strong></article>
+       <article><p>Completed</p><strong id="completed">0</strong></article>
+       <article><p>Progress</p><strong id="progress">0%</strong></article>
+     </section>
+     <div class="columns"><section class="panel" aria-labelledby="add-heading"><h2 id="add-heading">Add a task</h2><p class="muted small">Plan your next assignment or revision session.</p>
+       <form id="task-form"><label for="course">Course</label><input id="course" name="course" maxlength="50" placeholder="e.g. Database Systems" required>
+       <label for="task">Task</label><input id="task" name="task" maxlength="120" placeholder="e.g. Review SQL joins" required>
+       <label for="due">Due date</label><input id="due" name="due" type="date" required>
+       <button type="submit" class="primary">+ Add task</button></form>
+     </section>
+     <section class="panel tasks" aria-labelledby="tasks-heading"><div class="task-head"><div><h2 id="tasks-heading">My tasks</h2><p class="muted small">Your tasks are saved in this browser.</p></div><label class="sr-only" for="filter">Filter tasks</label><select id="filter"><option value="all">All tasks</option><option value="todo">To do</option><option value="done">Completed</option></select></div>
+      <p id="empty" class="empty">No tasks yet. Add one using the form.</p><ul id="task-list" class="task-list" aria-live="polite"></ul>
+     </section></div>
+   </main>
+   <footer>Built with HTML, CSS & JavaScript · Portfolio learning project</footer>
+ </div>
+</body>
+</html>
